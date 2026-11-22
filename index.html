@@ -71,7 +71,7 @@
           <input type="text" inputmode="numeric" maxlength="6" placeholder="6 dígitos">
           <span class="hint">Te lo envía quien comparte el currículum contigo.</span>
         </label>
-        <a class="btn full" href="#panel">Entrar como invitado</a>
+        <a class="btn full" href="#panel" data-act="invitado">Entrar como invitado</a>
       </div>
     </div>
   </div>
@@ -100,7 +100,7 @@
         <li><a class="primary" href="#imprimir"><span class="n">9</span><span>Imprimir currículum<small>Vista previa con tus datos importantes</small></span></a></li>
       </ul>
       <hr class="divider">
-      <div class="actions" style="margin-top:0"><a class="btn ghost" href="#perfil">Cambiar correo o teléfono</a><a class="btn ghost" href="#cuenta">Cerrar sesión</a></div>
+      <div class="actions" style="margin-top:0"><a class="btn ghost" href="#perfil">Cambiar correo o teléfono</a><a class="btn ghost" href="#cuenta" data-act="salir">Cerrar sesión</a></div>
     </div>
   </div>
 </section>
@@ -117,16 +117,16 @@
         <label>Teléfono<input type="tel" id="p-tel" autocomplete="tel" inputmode="numeric" placeholder="10 dígitos"></label>
         <label>Correo electrónico<input type="email" id="p-mail" autocomplete="email" placeholder="correo@ejemplo.com"></label>
       </div>
-      <label>CURP<input type="text" maxlength="18" placeholder="18 caracteres"></label>
-      <label class="drop">Video de presentación<span class="hint">MP4, MOV o WebM · máximo 100 MB · 1 a 2 minutos</span><input type="file" accept="video/*" data-video></label>
+      <label>CURP<input type="text" id="p-curp" maxlength="18" autocapitalize="characters" autocomplete="off" placeholder="18 caracteres"></label>
+      <label class="drop">Video de presentación<span class="hint">MP4, MOV o WebM · máximo 100 MB · 1 a 2 minutos</span><input type="file" accept="video/*" data-video data-sube="video"></label>
       <video class="preview" controls></video>
       <div class="row">
         <label>Carpeta de Google Drive<input type="url" data-link="drive" id="p-drive" inputmode="url" placeholder="https://drive.google.com/…"><span class="hint">Compártela con quien revise tu trabajo.</span></label>
         <label>Perfil de GitHub<input type="url" data-link="github" id="p-git" inputmode="url" placeholder="https://github.com/usuario"></label>
       </div>
       <div class="row">
-        <label class="drop">Acta de nacimiento<span class="hint">PDF o imagen</span><input type="file" accept=".pdf,image/*"></label>
-        <label class="drop">INE<span class="hint">Frente y reverso</span><input type="file" accept=".pdf,image/*" multiple></label>
+        <label class="drop">Acta de nacimiento<span class="hint">PDF o imagen</span><input type="file" accept=".pdf,image/*" data-sube="acta"></label>
+        <label class="drop">INE<span class="hint">Frente y reverso</span><input type="file" accept=".pdf,image/*" multiple data-sube="ine"></label>
       </div>
       <div class="actions"><a class="btn" href="#panel" data-act="perfil">Guardar perfil</a><a class="btn ghost" href="#panel">Cancelar</a></div>
     </div>
@@ -142,19 +142,19 @@
       <div class="block">
         <header><h3>Preparatoria</h3><span class="badge">Certificado opcional</span></header>
         <div class="row"><label>Inicio<input type="date"></label><label>Fin<input type="date"></label></div>
-        <label class="drop">Certificado<input type="file" accept=".pdf,image/*"></label>
+        <label class="drop">Certificado<input type="file" accept=".pdf,image/*" data-sube="cert-prep"></label>
       </div>
       <div class="block">
         <header><h3>TSU</h3><span class="badge req">Certificado obligatorio</span></header>
         <div class="row"><label>Inicio<input type="date"></label><label>Fin<input type="date"></label></div>
-        <label class="drop">Certificado<input type="file" accept=".pdf,image/*" required></label>
+        <label class="drop">Certificado<input type="file" accept=".pdf,image/*" data-sube="cert-tsu"></label>
       </div>
       <div class="block">
         <header><h3>Ingeniería</h3><span class="badge">Fechas y certificado</span></header>
         <div class="row"><label>Inicio<input type="date"></label><label>Fin<input type="date"></label></div>
-        <label class="drop">Certificado<input type="file" accept=".pdf,image/*"></label>
+        <label class="drop">Certificado<input type="file" accept=".pdf,image/*" data-sube="cert-ing"></label>
       </div>
-      <div class="actions"><a class="btn" href="#panel">Guardar formación</a><a class="btn ghost" href="#panel">Cancelar</a></div>
+      <div class="actions"><a class="btn" href="#panel" data-act="acad">Guardar formación</a><a class="btn ghost" href="#panel">Cancelar</a></div>
     </div>
   </div>
 </section>
@@ -165,7 +165,6 @@
   <div class="card">
     <div class="card-head"><div class="tag">Módulo 4</div><h1>Formación extracurricular</h1><p>Cursos, congresos, conferencias y certificados.</p></div>
     <div class="card-body">
-      <div class="entry"><h3>Congreso de tecnología educativa</h3><span>Congreso · 12 al 14 de marzo de 2026</span></div>
       <hr class="divider">
       <div class="form">
         <div class="row">
@@ -174,7 +173,7 @@
         </div>
         <div class="row"><label>Fecha de inicio<input type="date"></label><label>Fecha de fin<input type="date"></label></div>
         <label>Descripción de lo que hiciste<textarea></textarea></label>
-        <label class="drop">Constancia o certificado<input type="file" accept=".pdf,image/*"></label>
+        <label class="drop">Constancia o certificado<input type="file" accept=".pdf,image/*" data-sube="constancia"></label>
       </div>
       <div class="actions"><a class="btn" href="#extra" data-act="entry">Agregar</a><a class="btn ghost" href="#panel">Volver</a></div>
     </div>
@@ -187,7 +186,6 @@
   <div class="card">
     <div class="card-head"><div class="tag">Módulo 5</div><h1>Experiencia laboral</h1><p>Empresas donde has trabajado y lo que hiciste en ellas.</p></div>
     <div class="card-body">
-      <div class="entry"><h3>Desarrollador junior · Empresa de ejemplo</h3><span>Enero 2025 – Presente</span></div>
       <hr class="divider">
       <div class="form">
         <div class="row"><label>Empresa<input type="text"></label><label>Rol o puesto<input type="text"></label></div>
@@ -205,7 +203,6 @@
   <div class="card">
     <div class="card-head"><div class="tag">Módulo 6</div><h1>Proyectos</h1><p>Prácticas y asignaturas donde los realizaste.</p></div>
     <div class="card-body">
-      <div class="entry"><h3>App móvil de registro de currículum</h3><span>Asignatura: Aplicaciones móviles</span></div>
       <hr class="divider">
       <div class="form">
         <div class="row">
@@ -214,8 +211,8 @@
         </div>
         <label>Nombre de la práctica o asignatura<input type="text"></label>
         <label>Descripción<textarea></textarea></label>
-        <label class="drop">Evidencia<span class="hint">Capturas o PDF</span><input type="file" accept=".pdf,image/*" multiple></label>
-        <label class="drop">Video del proyecto<span class="hint">MP4, MOV o WebM · máximo 100 MB</span><input type="file" accept="video/*" data-video></label>
+        <label class="drop">Evidencia<span class="hint">Capturas o PDF</span><input type="file" accept=".pdf,image/*" multiple data-sube="evidencia"></label>
+        <label class="drop">Video del proyecto<span class="hint">MP4, MOV o WebM · máximo 100 MB</span><input type="file" accept="video/*" data-video data-sube="video"></label>
         <video class="preview" controls></video>
         <div class="row">
           <label>Enlace de Drive<input type="url" data-link="drive" inputmode="url" placeholder="https://drive.google.com/…"></label>
@@ -236,9 +233,7 @@
       <label>Nueva habilidad
         <div class="add-row"><input type="text" placeholder="Ej. Diseño de interfaces"><a class="btn" href="#habilidades" data-act="chip">Agregar</a></div>
       </label>
-      <ul class="chips">
-        <li>Diseño de interfaces</li><li>HTML y CSS</li><li>Trabajo en equipo</li><li>Bases de datos</li><li>Comunicación</li>
-      </ul>
+      <ul class="chips"></ul>
       <div class="actions"><a class="btn ghost" href="#panel">Volver</a></div>
     </div>
   </div>
@@ -251,24 +246,13 @@
     <div class="card-head"><div class="tag">Módulo 8</div><h1>Habilidades blandas</h1><p>Cómo trabajas y te relacionas con los demás.</p></div>
     <div class="card-body">
       <div class="label">Selecciona las que te describen
-        <div class="picks">
-          <label class="pick"><input type="checkbox" checked><span>Comunicación</span></label>
-          <label class="pick"><input type="checkbox" checked><span>Trabajo en equipo</span></label>
-          <label class="pick"><input type="checkbox"><span>Liderazgo</span></label>
-          <label class="pick"><input type="checkbox" checked><span>Responsabilidad</span></label>
-          <label class="pick"><input type="checkbox"><span>Adaptabilidad</span></label>
-          <label class="pick"><input type="checkbox"><span>Resolución de problemas</span></label>
-          <label class="pick"><input type="checkbox"><span>Pensamiento crítico</span></label>
-          <label class="pick"><input type="checkbox"><span>Gestión del tiempo</span></label>
-          <label class="pick"><input type="checkbox"><span>Empatía</span></label>
-          <label class="pick"><input type="checkbox"><span>Creatividad</span></label>
-        </div>
+        <div class="picks"></div>
       </div>
       <hr class="divider">
       <label>¿Falta alguna? Agrégala
         <div class="add-row"><input type="text" placeholder="Ej. Negociación"><a class="btn" href="#blandas" data-act="pick">Agregar</a></div>
       </label>
-      <div class="actions"><a class="btn" href="#panel">Guardar habilidades</a><a class="btn ghost" href="#panel">Volver</a></div>
+      <div class="actions"><a class="btn" href="#panel" data-act="guardar">Guardar habilidades</a><a class="btn ghost" href="#panel">Volver</a></div>
     </div>
   </div>
 </section>
@@ -283,19 +267,7 @@
       <article class="cv">
         <div class="cv-head"><div><h1 data-cv-name>Nombre Apellido</h1>
         <p class="contact" data-cv-contact>844 444 4444 · correo@ejemplo.com</p></div><img class="avatar cv-photo" data-foto data-cv alt="Foto de perfil" hidden></div>
-        <h2>Formación académica</h2>
-        <ul><li>Ingeniería · 2024 – 2026</li><li>TSU · 2022 – 2024</li><li>Preparatoria · 2019 – 2022</li></ul>
-        <h2>Experiencia laboral</h2>
-        <p><strong>Desarrollador junior</strong>, Empresa de ejemplo (2025 – Presente)</p>
-        <p>Descripción de funciones y logros.</p>
-        <h2>Proyectos</h2>
-        <p><strong>App móvil de registro de currículum</strong>, Aplicaciones móviles.</p>
-        <h2>Formación extracurricular</h2>
-        <p>Congreso de tecnología educativa (2026).</p>
-        <h2>Habilidades técnicas</h2>
-        <p>Diseño de interfaces, HTML y CSS, bases de datos.</p>
-        <h2>Habilidades blandas</h2>
-        <p>Comunicación, trabajo en equipo, responsabilidad.</p>
+        <div data-cv-body></div>
       </article>
       <div class="actions"><button class="btn mint" type="button" onclick="window.print()">Imprimir currículum</button><a class="btn ghost" href="#panel">Volver</a></div>
     </div>
@@ -310,22 +282,37 @@
   // Atajos para buscar elementos de la página: $ busca uno y $$ busca varios
   const $ = (s, r = document) => r.querySelector(s),
     $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  // Lee los datos guardados del alumno en el navegador (localStorage)
-  const get = () => {
-    try {
-      return JSON.parse(localStorage.getItem('rdd_perfil')) || {};
-    } catch (e) {
-      return {};
+
+  // Datos del alumno: se piden al servidor al iniciar sesión (archivo datos.json de su carpeta)
+  const nuevo = () => ({ perfil: {}, academica: {}, extra: [], laboral: [], proyectos: [], tecnicas: [], blandas: [], blandasExtra: [] });
+  let D = nuevo(),
+    sesion = false;
+
+  // Habla con el servidor. Envía la cookie de sesión y un encabezado que evita peticiones falsas (CSRF)
+  const api = async (url, o = {}) => {
+    const r = await fetch(url, { credentials: 'same-origin', ...o, headers: { 'X-RDCVV': '1', ...(o.headers || {}) } });
+    const j = (r.headers.get('content-type') || '').includes('json') ? await r.json() : {};
+    if (r.status === 401 && sesion) {
+      sesion = false;
+      D = nuevo();
+      fill();
+      location.replace('#cuenta');
+      throw new Error('Tu sesión terminó. Inicia sesión de nuevo.');
     }
+    if (!r.ok) throw new Error(j.error || 'No se pudo conectar con el servidor.');
+    return j;
   };
-  // Guarda o actualiza datos del alumno sin borrar los demás
-  const put = o => {
-    try {
-      localStorage.setItem('rdd_perfil', JSON.stringify({ ...get(), ...o }));
-    } catch (e) {}
-  };
-  let tt;
+  const JSONH = { 'Content-Type': 'application/json' };
+  // Guarda todos los datos del alumno en su archivo datos.json
+  const guardar = () => api('/api/datos', { method: 'PUT', headers: JSONH, body: JSON.stringify(D) });
+  // Sube un archivo (foto, video, INE...) a la carpeta del alumno y devuelve el nombre con que se guardó
+  const subir = async (tipo, blob) =>
+    (await api('/api/archivo?tipo=' + tipo, { method: 'POST', headers: { 'Content-Type': blob.type || 'application/octet-stream' }, body: blob })).nombre;
+  const borrar = n => n && api('/api/archivo/' + n, { method: 'DELETE' }).catch(() => {});
+  const url = n => '/api/archivo/' + n;
+
   // Muestra el aviso flotante (azul si todo salió bien, rojo si hay un error)
+  let tt;
   const toast = (m, bad) => {
     const t = $('.toast');
     t.textContent = m;
@@ -340,11 +327,10 @@
     toast(m, 1);
     return false;
   };
-  // Validaciones: correo con formato válido y teléfono de 10 dígitos
+  // Validaciones: correo, teléfono de 10 dígitos y CURP de 18 caracteres
   const mail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
-    tel = v => /^\d{10}$/.test(v.replace(/[\s()-]/g, ''));
-  // Separa lo que escribió el alumno: si tiene @ es correo, si no es teléfono
-  const split = v => (mail(v) ? { correo: v } : { tel: v.replace(/\D/g, '') });
+    tel = v => /^\d{10}$/.test(v.replace(/[\s()-]/g, '')),
+    curp = v => /^[A-Z]{4}\d{6}[HMX][A-Z]{2}[B-DF-HJ-NP-TV-Z]{3}[A-Z\d]\d$/i.test(v);
   // Los enlaces solo pueden ser de Google Drive o de GitHub
   const L = {
     drive: /^https:\/\/(drive|docs)\.google\.com\/\S+$/i,
@@ -353,234 +339,326 @@
   // Revisa todos los campos de enlace de un formulario
   const links = s =>
     $$('[data-link]', s).every(
-      i =>
-        !i.value.trim() ||
-        L[i.dataset.link].test(i.value.trim()) ||
-        bad(
-          i,
-          i.dataset.link == 'drive'
-            ? 'El enlace debe ser de Google Drive (drive.google.com).'
-            : 'El enlace debe ser de GitHub (github.com/usuario).',
-        ),
+      i => !i.value.trim() || L[i.dataset.link].test(i.value.trim()) ||
+        bad(i, i.dataset.link == 'drive' ? 'El enlace debe ser de Google Drive (drive.google.com).' : 'El enlace debe ser de GitHub (github.com/usuario).')
     );
+
+  // Fechas bonitas: 2026-03-10 -> 10 mar 2026
+  const fecha = s => new Date(s + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+  const rango = x => (x.inicio ? fecha(x.inicio) + ' – ' + (x.fin ? fecha(x.fin) : 'Presente') : '');
+
   // Silueta que se muestra mientras el alumno no sube su foto
-  const PH =
-    'data:image/svg+xml,' +
-    encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#e3f4ef"/><circle cx="48" cy="38" r="17" fill="#1d5a9a"/><path d="M14 96c2-22 18-34 34-34s32 12 34 34z" fill="#1d5a9a"/></svg>',
-    );
+  const PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#e3f4ef"/><circle cx="48" cy="38" r="17" fill="#1d5a9a"/><path d="M14 96c2-22 18-34 34-34s32 12 34 34z" fill="#1d5a9a"/></svg>');
   // Pone la foto del alumno en el panel, el perfil y el currículum
   const fotos = () => {
-    const d = get();
     $$('[data-foto]').forEach(e => {
-      e.src = d.foto || PH;
-      e.hidden = e.hasAttribute('data-cv') && !d.foto;
+      e.src = D.perfil.foto ? url(D.perfil.foto) : PH;
+      e.hidden = e.hasAttribute('data-cv') && !D.perfil.foto;
     });
-    $$('[data-nofoto]').forEach(e => (e.hidden = !!d.foto));
+    $$('[data-nofoto]').forEach(e => (e.hidden = !!D.perfil.foto));
   };
-  // Rellena saludo, perfil y currículum con los datos guardados
-  const fill = () => {
-    const d = get();
-    fotos();
-    $$('[data-who]').forEach(
-      e =>
-        (e.textContent = d.nombre
-          ? d.nombre.split(' ')[0]
-          : d.tel || d.correo || 'estudiante'),
-    );
-    $('#p-nombre').value = d.nombre || '';
-    $('#p-tel').value = d.tel || '';
-    $('#p-mail').value = d.correo || '';
-    $('#p-drive').value = d.drive || '';
-    $('#p-git').value = d.git || '';
-    $('[data-cv-name]').textContent = d.nombre || 'Nombre Apellido';
-    $('[data-cv-contact]').textContent =
-      [d.tel, d.correo, d.git, d.drive].filter(Boolean).join(' · ') ||
-      '844 444 4444 · correo@ejemplo.com';
+
+  // Tarjetas de formación extracurricular, experiencia laboral y proyectos
+  const CAMPOS = { extra: { texto: ['nombre'], sel: 'tipo' }, laboral: { texto: ['empresa', 'puesto'] }, proyectos: { texto: ['nombre', 'materia'], sel: 'donde' } };
+  const TIT = {
+    extra: x => [x.tipo, x.nombre].filter(Boolean).join(' · '),
+    laboral: x => [x.puesto, x.empresa].filter(Boolean).join(' · '),
+    proyectos: x => x.nombre,
   };
-  // Acciones de los botones: cada una valida y devuelve 1 si se puede avanzar de pantalla
-  const A = {
-    // Crear cuenta: valida nombre, correo o teléfono y contraseñas
-    registro() {
-      const n = $('#r-nombre'),
-        c = $('#r-contacto'),
-        p = $('#r-pass'),
-        q = $('#r-pass2'),
-        v = c.value.trim();
-      if (n.value.trim().length < 3) return bad(n, 'Escribe tu nombre completo.');
-      if (!mail(v) && !tel(v))
-        return bad(c, 'Escribe un correo válido o un teléfono de 10 dígitos.');
-      if (p.value.length < 8)
-        return bad(p, 'La contraseña debe tener al menos 8 caracteres.');
-      if (p.value !== q.value) return bad(q, 'Las contraseñas no coinciden.');
-      put({ nombre: n.value.trim(), ...split(v) });
-      fill();
-      toast('Cuenta creada. ¡Bienvenido!');
-      return 1;
-    },
-    // Iniciar sesión: valida correo o teléfono y que haya contraseña
-    login() {
-      const c = $('#l-contacto'),
-        p = $('#l-pass'),
-        v = c.value.trim(),
-        d = get();
-      if (!mail(v) && !tel(v))
-        return bad(c, 'Escribe tu correo o tu teléfono de 10 dígitos.');
-      if (!p.value) return bad(p, 'Escribe tu contraseña.');
-      if (!d.correo && !d.tel) put(split(v));
-      fill();
-      return 1;
-    },
-    // Guardar perfil: valida teléfono, correo y enlaces; después guarda los datos
-    perfil() {
-      const t = $('#p-tel'),
-        m = $('#p-mail');
-      if (t.value && !tel(t.value)) return bad(t, 'El teléfono debe tener 10 dígitos.');
-      if (m.value && !mail(m.value.trim()))
-        return bad(m, 'Revisa el correo: falta el @ o el dominio.');
-      if (!links($('#perfil'))) return;
-      put({
-        nombre: $('#p-nombre').value.trim(),
-        tel: t.value.replace(/\D/g, ''),
-        correo: m.value.trim(),
-        drive: $('#p-drive').value.trim(),
-        git: $('#p-git').value.trim(),
+  const SUB = {
+    extra: x => rango(x) || 'Sin fechas',
+    laboral: x => rango(x) || 'Sin fechas',
+    proyectos: x => [x.donde, x.materia].filter(Boolean).join(': ') || 'Proyecto',
+  };
+  const tarjetas = () => {
+    for (const s in CAMPOS) {
+      const c = $('#' + s + ' .card-body'), tope = $('hr.divider', c);
+      $$('.entry', c).forEach(e => e.remove());
+      D[s].map((x, i) => [x, i]).reverse().forEach(([x, i]) => {
+        const e = document.createElement('div');
+        e.className = 'entry';
+        e.innerHTML = '<h3></h3><span></span><button type="button" class="quitar">Quitar</button>';
+        $('h3', e).textContent = TIT[s](x);
+        $('span', e).textContent = SUB[s](x);
+        $('button', e).dataset.quitar = s + ':' + i;
+        tope.before(e);
       });
+    }
+  };
+  // Habilidades técnicas (etiquetas) y blandas (casillas)
+  const chips = () => {
+    const u = $('.chips');
+    u.textContent = '';
+    D.tecnicas.forEach(t => {
+      const li = document.createElement('li');
+      li.textContent = t;
+      u.append(li);
+    });
+  };
+  const BASE = ['Comunicación', 'Trabajo en equipo', 'Liderazgo', 'Responsabilidad', 'Adaptabilidad', 'Resolución de problemas', 'Pensamiento crítico', 'Gestión del tiempo', 'Empatía', 'Creatividad'];
+  const picks = () => {
+    const c = $('.picks');
+    c.textContent = '';
+    [...new Set([...BASE, ...D.blandasExtra])].forEach(n => {
+      const l = document.createElement('label');
+      l.className = 'pick';
+      l.innerHTML = '<input type="checkbox"><span></span>';
+      $('span', l).textContent = n;
+      $('input', l).checked = D.blandas.includes(n);
+      c.append(l);
+    });
+  };
+  // Fechas de la formación académica y marca verde en los archivos ya guardados
+  const KEYS = ['prep', 'tsu', 'ing'];
+  const fechas = () =>
+    $$('#academica .block').forEach((b, i) => {
+      const q = D.academica[KEYS[i]] || {},
+        d = $$('input[type=date]', b);
+      d[0].value = q.inicio || '';
+      d[1].value = q.fin || '';
+    });
+  const marcas = () => {
+    const p = D.perfil, a = D.academica;
+    const tiene = { ine: p.ine && p.ine.length, acta: p.acta && p.acta.length, video: p.video, 'cert-prep': a.prep && a.prep.certificado, 'cert-tsu': a.tsu && a.tsu.certificado, 'cert-ing': a.ing && a.ing.certificado };
+    $$('[data-sube]').forEach(i => {
+      const l = i.closest('label');
+      if (i.closest('#perfil,#academica') && tiene[i.dataset.sube]) l.setAttribute('data-ok', ''); else l.removeAttribute('data-ok');
+    });
+    const v = $('#perfil video.preview');
+    if (p.video && !v.classList.contains('on')) { v.src = url(p.video); v.classList.add('on'); }
+  };
+  // Dibuja el currículum con lo que el alumno capturó
+  const cv = () => {
+    const p = D.perfil, a = D.academica, b = $('[data-cv-body]');
+    $('[data-cv-name]').textContent = p.nombre || 'Nombre Apellido';
+    $('[data-cv-contact]').textContent = [p.telefono, p.correo, p.github, p.drive].filter(Boolean).join(' · ') || 'Agrega tus datos de contacto en Perfil';
+    b.textContent = '';
+    const sec = (t, lista) => {
+      if (!lista.length) return;
+      const h = document.createElement('h2');
+      h.textContent = t;
+      b.append(h);
+      lista.forEach(s => {
+        const e = document.createElement('p');
+        e.textContent = s;
+        b.append(e);
+      });
+    };
+    const niv = [['ing', 'Ingeniería'], ['tsu', 'TSU'], ['prep', 'Preparatoria']];
+    sec('Formación académica', niv.filter(([k]) => a[k] && (a[k].inicio || a[k].fin)).map(([k, n]) => n + ' · ' + [a[k].inicio, a[k].fin].filter(Boolean).map(s => s.slice(0, 4)).join(' – ')));
+    sec('Experiencia laboral', D.laboral.map(x => TIT.laboral(x) + (rango(x) ? ' (' + rango(x) + ')' : '') + (x.descripcion ? '. ' + x.descripcion : '')));
+    sec('Proyectos', D.proyectos.map(x => x.nombre + (x.materia ? ', ' + x.materia : '') + (x.descripcion ? '. ' + x.descripcion : '')));
+    sec('Formación extracurricular', D.extra.map(x => TIT.extra(x) + (rango(x) ? ' (' + rango(x) + ')' : '')));
+    sec('Habilidades técnicas', D.tecnicas.length ? [D.tecnicas.join(', ')] : []);
+    sec('Habilidades blandas', D.blandas.length ? [D.blandas.join(', ')] : []);
+  };
+  // Rellena saludo, perfil, tarjetas y currículum con los datos guardados
+  const fill = () => {
+    const p = D.perfil;
+    fotos();
+    $$('[data-who]').forEach(e => (e.textContent = p.nombre ? p.nombre.split(' ')[0] : p.telefono || p.correo || 'estudiante'));
+    [['nombre', '#p-nombre'], ['telefono', '#p-tel'], ['correo', '#p-mail'], ['curp', '#p-curp'], ['drive', '#p-drive'], ['github', '#p-git']].forEach(([k, s]) => ($(s).value = p[k] || ''));
+    fechas(); marcas(); tarjetas(); chips(); picks(); cv();
+  };
+  // Entra a la cuenta: carga los datos que devolvió el servidor
+  const entrar = r => {
+    sesion = true;
+    D = Object.assign(nuevo(), r.datos);
+    fill();
+  };
+  const guardarYAvisar = async msg => {
+    try {
+      await guardar();
       fill();
-      toast('Datos actualizados.');
-      return 1;
+      toast(msg);
+      return true;
+    } catch (e) {
+      toast(e.message, 1);
+      return false;
+    }
+  };
+  // Sube de inmediato los archivos de Perfil y Formación académica
+  const subirAhora = async i => {
+    if (!i.files.length) return;
+    const k = i.dataset.sube, p = D.perfil;
+    try {
+      const nombres = [];
+      for (const f of i.files) nombres.push(await subir(k.split('-')[0], f));
+      if (k == 'ine' || k == 'acta') { (p[k] || []).forEach(borrar); p[k] = nombres; }
+      else if (k == 'video') { borrar(p.video); p.video = nombres[0]; }
+      else { const q = (D.academica[k.slice(5)] ||= {}); borrar(q.certificado); q.certificado = nombres[0]; }
+      await guardar();
+      marcas();
+      toast('Archivo guardado en tu carpeta.');
+    } catch (e) { toast(e.message, 1); }
+  };
+  const limpiarForm = f => {
+    $$('input[type=text],input[type=date],input[type=url],input[type=file],textarea', f).forEach(x => (x.value = ''));
+    $$('video.preview', f).forEach(v => v.classList.remove('on'));
+  };
+
+  // Acciones de los botones: cada una valida y devuelve true (o una promesa) si se puede avanzar de pantalla
+  const A = {
+    // Crear cuenta: valida los datos y los manda al servidor, que guarda la contraseña ya protegida
+    registro() {
+      const n = $('#r-nombre'), c = $('#r-contacto'), p = $('#r-pass'), q = $('#r-pass2'), v = c.value.trim();
+      if (n.value.trim().length < 3) return bad(n, 'Escribe tu nombre completo.');
+      if (!mail(v) && !tel(v)) return bad(c, 'Escribe un correo válido o un teléfono de 10 dígitos.');
+      if (p.value.length < 8) return bad(p, 'La contraseña debe tener al menos 8 caracteres.');
+      if (p.value !== q.value) return bad(q, 'Las contraseñas no coinciden.');
+      return api('/api/registro', { method: 'POST', headers: JSONH, body: JSON.stringify({ nombre: n.value.trim(), contacto: v, password: p.value }) })
+        .then(r => { entrar(r); $$('input[type=password]').forEach(x => (x.value = '')); toast('Cuenta creada. ¡Bienvenido!'); return true; })
+        .catch(e => { toast(e.message, 1); return false; });
     },
+    // Iniciar sesión
+    login() {
+      const c = $('#l-contacto'), p = $('#l-pass'), v = c.value.trim();
+      if (!mail(v) && !tel(v)) return bad(c, 'Escribe tu correo o tu teléfono de 10 dígitos.');
+      if (!p.value) return bad(p, 'Escribe tu contraseña.');
+      return api('/api/login', { method: 'POST', headers: JSONH, body: JSON.stringify({ contacto: v, password: p.value }) })
+        .then(r => { entrar(r); $$('input[type=password]').forEach(x => (x.value = '')); return true; })
+        .catch(e => { toast(e.message, 1); return false; });
+    },
+    invitado() { toast('El acceso de invitado aún no está habilitado en esta versión.', 1); return false; },
+    // Cerrar sesión: el servidor borra la sesión y se limpia la pantalla
+    salir() {
+      return api('/api/salir', { method: 'POST' }).catch(() => {}).then(() => {
+        sesion = false; D = nuevo(); fill();
+        $$('input[type=password]').forEach(x => (x.value = ''));
+        return true;
+      });
+    },
+    // Guardar perfil: valida teléfono, correo, CURP y enlaces; después guarda los datos
+    perfil() {
+      const t = $('#p-tel'), m = $('#p-mail'), c = $('#p-curp');
+      if (t.value && !tel(t.value)) return bad(t, 'El teléfono debe tener 10 dígitos.');
+      if (m.value && !mail(m.value.trim())) return bad(m, 'Revisa el correo: falta el @ o el dominio.');
+      if (c.value && !curp(c.value.trim())) return bad(c, 'La CURP debe tener 18 caracteres válidos.');
+      if (!links($('#perfil'))) return;
+      Object.assign(D.perfil, { nombre: $('#p-nombre').value.trim(), telefono: t.value.replace(/\D/g, ''), correo: m.value.trim(), curp: c.value.trim().toUpperCase(), drive: $('#p-drive').value.trim(), github: $('#p-git').value.trim() });
+      return guardarYAvisar('Datos actualizados.');
+    },
+    // Guardar formación académica: fechas de cada nivel; el certificado de TSU es obligatorio
+    acad() {
+      const bl = $$('#academica .block');
+      for (const [i, k] of KEYS.entries()) {
+        const d = $$('input[type=date]', bl[i]);
+        if (d[0].value && d[1].value && d[1].value < d[0].value) return bad(d[1], 'La fecha de fin no puede ser anterior a la de inicio.');
+        Object.assign((D.academica[k] ||= {}), { inicio: d[0].value, fin: d[1].value });
+      }
+      if (!D.academica.tsu.certificado) return bad($('input[type=file]', bl[1]), 'Falta el certificado de TSU (es obligatorio).');
+      return guardarYAvisar('Formación guardada.');
+    },
+    guardar() { return guardarYAvisar('Habilidades guardadas.'); },
     // Agregar tarjeta (formación extracurricular, experiencia laboral o proyecto)
     entry(b) {
-      const c = b.closest('.card-body'),
-        f = $('.form', c),
-        t = $$('input[type=text]', f);
+      const s = b.closest('.screen').id, f = $('.form', b.closest('.card-body')), cfg = CAMPOS[s], t = $$('input[type=text]', f), d = $$('input[type=date]', f);
       if (!t[0].value.trim()) return bad(t[0], 'Completa el nombre antes de agregar.');
       if (!links(f)) return;
-      const v = $$('input[type=text],select', f)
-          .map(x => x.value.trim())
-          .filter(Boolean),
-        d = $$('input[type=date]', f)
-          .map(x => x.value)
-          .filter(Boolean)
-          .join(' – '),
-        e = document.createElement('div');
-      e.className = 'entry';
-      e.innerHTML = '<h3></h3><span></span>';
-      $('h3', e).textContent = v.join(' · ');
-      $('span', e).textContent = d || 'Agregado ahora';
-      $('hr.divider', c).before(e);
-      $$('input[type=text],input[type=date],input[type=url],textarea', f).forEach(
-        x => (x.value = ''),
-      );
-      toast('Agregado a tu currículum.');
+      const x = { archivos: [], descripcion: $('textarea', f).value.trim() };
+      cfg.texto.forEach((k, i) => (x[k] = t[i].value.trim()));
+      if (cfg.sel) x[cfg.sel] = $('select', f).value;
+      if (d[0]) { x.inicio = d[0].value; x.fin = d[1].value; }
+      $$('[data-link]', f).forEach(i => (x[i.dataset.link] = i.value.trim()));
+      (async () => {
+        try {
+          for (const i of $$('input[type=file]', f)) for (const a of i.files) x.archivos.push(await subir(i.dataset.sube, a));
+          D[s].push(x);
+          await guardar();
+          limpiarForm(f); tarjetas(); cv();
+          toast('Agregado a tu currículum.');
+        } catch (e) { toast(e.message, 1); }
+      })();
     },
     // Agregar una habilidad técnica
     chip(b) {
-      const i = $('input', b.parentElement),
-        v = i.value.trim();
+      const i = $('input', b.parentElement), v = i.value.trim();
       if (!v) return bad(i, 'Escribe una habilidad.');
-      const li = document.createElement('li');
-      li.textContent = v;
-      $('.chips').append(li);
-      i.value = '';
-      toast('Habilidad agregada.');
+      D.tecnicas.push(v);
+      guardar().then(() => { chips(); cv(); i.value = ''; toast('Habilidad agregada.'); }).catch(e => toast(e.message, 1));
     },
     // Agregar una habilidad blanda
     pick(b) {
-      const i = $('input', b.parentElement),
-        v = i.value.trim();
+      const i = $('input', b.parentElement), v = i.value.trim();
       if (!v) return bad(i, 'Escribe una habilidad.');
-      const l = document.createElement('label');
-      l.className = 'pick';
-      l.innerHTML = '<input type="checkbox" checked><span></span>';
-      $('span', l).textContent = v;
-      $('.picks').append(l);
-      i.value = '';
-      toast('Habilidad agregada.');
+      if (!BASE.includes(v) && !D.blandasExtra.includes(v)) D.blandasExtra.push(v);
+      if (!D.blandas.includes(v)) D.blandas.push(v);
+      guardar().then(() => { picks(); cv(); i.value = ''; toast('Habilidad agregada.'); }).catch(e => toast(e.message, 1));
     },
   };
-  // Un solo escuchador atiende todos los botones que tienen data-act
+
+  // Un solo escuchador atiende todos los botones que tienen data-act (y el botón Quitar de las tarjetas)
   document.addEventListener('click', e => {
+    const q = e.target.closest('[data-quitar]');
+    if (q) {
+      const [s, i] = q.dataset.quitar.split(':'), [x] = D[s].splice(+i, 1);
+      (x.archivos || []).forEach(borrar);
+      guardar().then(() => { tarjetas(); cv(); toast('Se quitó la tarjeta.'); }).catch(er => toast(er.message, 1));
+      return;
+    }
     const b = e.target.closest('[data-act]');
-    if (b && !A[b.dataset.act](b)) e.preventDefault();
+    if (!b) return;
+    const r = A[b.dataset.act](b);
+    if (r && r.then) { e.preventDefault(); r.then(ok => ok && (location.hash = b.getAttribute('href'))); }
+    else if (!r) e.preventDefault();
   });
   document.addEventListener('input', e => e.target.classList.remove('invalid'));
-  // Reacciona al elegir foto o video, escribir un enlace o mostrar la contraseña
+
+  // Reacciona al elegir foto o video, escribir un enlace, mostrar la contraseña o marcar una habilidad
   document.addEventListener('change', e => {
     const i = e.target;
-    if (i.matches('[data-show]'))
-      $$('[autocomplete$=password]', i.closest('.form')).forEach(
-        x => (x.type = i.checked ? 'text' : 'password'),
-      );
-    if (
-      i.matches('[data-link]') &&
-      i.value.trim() &&
-      !L[i.dataset.link].test(i.value.trim())
-    )
-      bad(
-        i,
-        'Ese enlace no parece de ' +
-          (i.dataset.link == 'drive' ? 'Google Drive.' : 'GitHub.'),
-      );
+    if (i.matches('[data-show]')) $$('[autocomplete$=password]', i.closest('.form')).forEach(x => (x.type = i.checked ? 'text' : 'password'));
+    if (i.matches('[data-link]') && i.value.trim() && !L[i.dataset.link].test(i.value.trim())) bad(i, 'Ese enlace no parece de ' + (i.dataset.link == 'drive' ? 'Google Drive.' : 'GitHub.'));
+    if (i.closest('.picks')) {
+      D.blandas = $$('.picks input:checked').map(x => $('span', x.parentElement).textContent);
+      guardar().then(cv).catch(er => toast(er.message, 1));
+    }
     if (i.matches('[data-photo]')) {
       const f = i.files[0];
       if (!f) return;
       if (!f.type.startsWith('image/')) return bad(i, 'Elige una imagen (JPG o PNG).');
-      const im = new Image(),
-        u = URL.createObjectURL(f);
+      const im = new Image(), u = URL.createObjectURL(f);
       im.onload = () => {
-        const s = Math.min(im.width, im.height),
-          c = document.createElement('canvas');
+        const s = Math.min(im.width, im.height), c = document.createElement('canvas');
         c.width = c.height = 256;
-        c.getContext('2d').drawImage(
-          im,
-          (im.width - s) / 2,
-          (im.height - s) / 2,
-          s,
-          s,
-          0,
-          0,
-          256,
-          256,
-        );
+        c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 256, 256);
         URL.revokeObjectURL(u);
-        put({ foto: c.toDataURL('image/jpeg', 0.85) });
-        fotos();
-        toast('Foto actualizada.');
+        c.toBlob(async bl => {
+          try {
+            const n = await subir('foto', bl);
+            borrar(D.perfil.foto);
+            D.perfil.foto = n;
+            await guardar();
+            fotos();
+            toast('Foto actualizada.');
+          } catch (er) { toast(er.message, 1); }
+        }, 'image/jpeg', 0.85);
       };
       im.onerror = () => bad(i, 'No se pudo leer esa imagen. Prueba con otra.');
       im.src = u;
     }
     if (i.matches('[data-video]')) {
-      const v = i.closest('label').nextElementSibling,
-        f = i.files[0];
-      if (v.src) URL.revokeObjectURL(v.src);
+      const v = i.closest('label').nextElementSibling, f = i.files[0];
+      if (v.src.startsWith('blob:')) URL.revokeObjectURL(v.src);
       v.removeAttribute('src');
       v.classList.remove('on');
       if (!f) return;
-      if (f.size > 100 * 2 ** 20) {
-        i.value = '';
-        return bad(
-          i,
-          'El video pesa más de 100 MB. Comprímelo o súbelo a Drive y pega el enlace.',
-        );
-      }
+      if (f.size > 100 * 2 ** 20) { i.value = ''; return bad(i, 'El video pesa más de 100 MB. Comprímelo o súbelo a Drive y pega el enlace.'); }
       v.src = URL.createObjectURL(f);
       v.classList.add('on');
       toast('Video cargado: ' + f.name);
     }
+    if (i.matches('[data-sube]') && i.closest('#perfil,#academica')) subirAhora(i);
   });
-  // Al abrir la app: cargar datos, pasar del splash a Inicio de sesión y registrar el service worker
+
+  // Al abrir la app: ver si ya hay sesión, pasar del splash a Inicio de sesión o al panel y registrar el service worker
+  const LIBRES = ['', '#inicio', '#cuenta'];
+  const guardia = () => { if (!sesion && !LIBRES.includes(location.hash)) location.replace('#cuenta'); };
   fill();
-  if (!location.hash || location.hash == '#inicio')
-    setTimeout(() => {
-      if (!location.hash || location.hash == '#inicio') location.replace('#cuenta');
-    }, 5200);
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
-    addEventListener('load', () =>
-      navigator.serviceWorker.register('sw.js').catch(() => {}),
-    );
+  api('/api/yo').then(entrar).catch(() => {}).then(guardia);
+  addEventListener('hashchange', guardia);
+  if (LIBRES.slice(0, 2).includes(location.hash)) setTimeout(() => { if (LIBRES.slice(0, 2).includes(location.hash)) location.replace(sesion ? '#panel' : '#cuenta'); }, 5200);
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 </script>
 </body>

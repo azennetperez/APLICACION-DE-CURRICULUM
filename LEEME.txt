@@ -1,0 +1,35 @@
+MI PRIMER CURRICULUM! (RDCVV) - CON SERVIDOR Y ARCHIVOS JSON
+=============================================================
+
+1) REQUISITO
+   Instalar Node.js 18 o superior (https://nodejs.org). No hay que instalar nada más.
+
+2) INICIAR
+   Abre una terminal DENTRO de esta carpeta y escribe:
+       node server.js
+   Luego abre en el navegador:  http://localhost:3000
+   (Ya no se abre con doble clic en index.html: la app necesita el servidor.)
+
+3) DÓNDE SE GUARDAN LOS DATOS
+   Todo queda en la carpeta data/ (se crea sola):
+     data/usuarios/<id>/datos.json   -> nombre, teléfono, correo, CURP, enlaces, formación,
+                                        experiencia, proyectos y habilidades
+     data/usuarios/<id>/archivos/    -> foto, INE, acta, certificados, constancias, evidencias y videos
+                                        (son imagen/PDF/video, por eso son archivos; su nombre queda en datos.json)
+     data/usuarios/<id>/cuenta.json  -> cuenta; la contraseña se guarda protegida (scrypt), nunca en texto
+     data/registro.log               -> bitácora de eventos (sin datos personales)
+
+4) CIFRAR LOS ARCHIVOS (recomendado)
+   Inicia con una frase secreta; los .json y los archivos se guardan cifrados (AES-256-GCM):
+     PowerShell:  $env:CLAVE_DATOS="una frase larga y secreta"; node server.js
+     CMD:         set CLAVE_DATOS=una frase larga y secreta&& node server.js
+   Usa SIEMPRE la misma frase. Si se pierde, los datos cifrados no se pueden recuperar.
+   Con cifrado los .json ya no se leen a simple vista.
+
+5) USARLA EN EL CELULAR (misma red Wi-Fi)
+   Abre  http://IP-DE-TU-PC:3000  en el celular. Instalarla como app y usarla sin internet
+   requiere publicarla con HTTPS.
+
+6) IMPORTANTE
+   - No subas la carpeta data/ a GitHub ni la compartas (ya está en .gitignore).
+   - Solo se publican los archivos de la app; data/ y server.js no son accesibles desde el navegador.
