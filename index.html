@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14233e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Curriculum">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>RDCVV · Registro de currículum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+
+<!-- 0. PANTALLA DE BIENVENIDA -->
+<section class="screen" id="inicio">
+  <a class="splash" href="#cuenta" aria-label="Mi Primer Curriculum. Toca para continuar">
+    <span class="logo">RDCVV</span>
+    <h1>Mi Primer Curriculum!</h1>
+    <p>Tu historial profesional, en un solo lugar</p>
+    <span class="bar"><i></i></span>
+  </a>
+</section>
+
+<!-- 1. CUENTA / CONTROL DE ACCESO -->
+<section class="screen" id="cuenta">
+  <div class="brand"><span class="logo">RDCVV</span><small>Registro de currículum</small></div>
+  <div class="card">
+    <div class="card-body tabs">
+      <h2>Control de acceso</h2>
+      <p class="lead">Crea tu cuenta, inicia sesión o entra como invitado.</p>
+      <input type="radio" name="acceso" id="t1">
+      <input type="radio" name="acceso" id="t2" checked>
+      <input type="radio" name="acceso" id="t3">
+      <div class="tab-bar">
+        <label for="t1">Registro</label>
+        <label for="t2">Inicio de sesión</label>
+        <label for="t3">Invitado</label>
+      </div>
+
+      <div class="tab-panel form" id="p1">
+        <label>Nombre completo<input type="text" id="r-nombre" autocomplete="name" placeholder="Nombre y apellidos"></label>
+        <label>Correo electrónico o teléfono<input type="text" id="r-contacto" autocomplete="username" inputmode="email" placeholder="correo@ejemplo.com o 10 dígitos"></label>
+        <div class="row">
+          <label>Contraseña<input type="password" id="r-pass" autocomplete="new-password" placeholder="Mínimo 8 caracteres"></label>
+          <label>Confirmar contraseña<input type="password" id="r-pass2" autocomplete="new-password"></label>
+        </div>
+        <label class="show"><input type="checkbox" data-show> Mostrar contraseña</label>
+        <a class="btn full" href="#panel" data-act="registro">Crear cuenta</a>
+      </div>
+
+      <div class="tab-panel form" id="p2">
+        <label>Correo electrónico o teléfono<input type="text" id="l-contacto" autocomplete="username" inputmode="email"></label>
+        <label>Contraseña<input type="password" id="l-pass" autocomplete="current-password"></label>
+        <label class="show"><input type="checkbox" data-show> Mostrar contraseña</label>
+        <a class="btn full" href="#panel" data-act="login">Iniciar sesión</a>
+      </div>
+
+      <div class="tab-panel form" id="p3">
+        <label>Enlace de invitación<input type="url" placeholder="https://rdd.mx/invitado/…"></label>
+        <div class="or">o</div>
+        <label>Código de verificación
+          <input type="text" inputmode="numeric" maxlength="6" placeholder="6 dígitos">
+          <span class="hint">Te lo envía quien comparte el currículum contigo.</span>
+        </label>
+        <a class="btn full" href="#panel">Entrar como invitado</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL PRINCIPAL -->
+<section class="screen" id="panel">
+  <div class="card">
+    <div class="card-head has-photo">
+      <img class="avatar" data-foto alt="Tu foto de perfil">
+      <div class="tag">RDCVV · Panel principal</div>
+      <h1>Bienvenido al prototipo</h1>
+      <p>Hola, <strong data-who>estudiante</strong></p>
+    </div>
+    <div class="card-body">
+      <p class="lead">Seleccione un área para registrar y organizar sus experiencias.</p>
+      <ul class="menu">
+        <li><a href="#cuenta"><span class="n">1</span><span>Cuenta<small>Registro, inicio de sesión e invitado</small></span></a></li>
+        <li><a href="#perfil"><span class="n">2</span><span>Perfil<small>Datos personales y documentos</small></span></a></li>
+        <li><a href="#academica"><span class="n">3</span><span>Formación académica<small>Preparatoria, TSU e ingeniería</small></span></a></li>
+        <li><a href="#extra"><span class="n">4</span><span>Formación extracurricular<small>Cursos, congresos y certificados</small></span></a></li>
+        <li><a href="#laboral"><span class="n">5</span><span>Experiencia laboral<small>Empresas, puestos y funciones</small></span></a></li>
+        <li><a href="#proyectos"><span class="n">6</span><span>Proyectos<small>Prácticas y asignaturas con evidencia</small></span></a></li>
+        <li><a href="#habilidades"><span class="n">7</span><span>Habilidades técnicas<small>Conocimientos y herramientas que dominas</small></span></a></li>
+        <li><a href="#blandas"><span class="n">8</span><span>Habilidades blandas<small>Comunicación, liderazgo, trabajo en equipo</small></span></a></li>
+        <li><a class="primary" href="#imprimir"><span class="n">9</span><span>Imprimir currículum<small>Vista previa con tus datos importantes</small></span></a></li>
+      </ul>
+      <hr class="divider">
+      <div class="actions" style="margin-top:0"><a class="btn ghost" href="#perfil">Cambiar correo o teléfono</a><a class="btn ghost" href="#cuenta">Cerrar sesión</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PERFIL -->
+<section class="screen" id="perfil">
+  <a class="back" href="#panel">← Volver al panel</a>
+  <div class="card">
+    <div class="card-head"><div class="tag">Módulo 2</div><h1>Perfil</h1><p>Tus datos personales y documentos oficiales.</p></div>
+    <div class="card-body form">
+      <div class="photo"><img class="avatar" data-foto alt="Tu foto de perfil"><label class="drop">Foto de perfil<span class="hint">JPG o PNG · aparece en tu panel y en el PDF del currículum</span><input type="file" accept="image/*" data-photo></label></div>
+      <label>Nombre completo<input type="text" id="p-nombre" autocomplete="name"></label>
+      <div class="row">
+        <label>Teléfono<input type="tel" id="p-tel" autocomplete="tel" inputmode="numeric" placeholder="10 dígitos"></label>
+        <label>Correo electrónico<input type="email" id="p-mail" autocomplete="email" placeholder="correo@ejemplo.com"></label>
+      </div>
+      <label>CURP<input type="text" maxlength="18" placeholder="18 caracteres"></label>
+      <label class="drop">Video de presentación<span class="hint">MP4, MOV o WebM · máximo 100 MB · 1 a 2 minutos</span><input type="file" accept="video/*" data-video></label>
+      <video class="preview" controls></video>
+      <div class="row">
+        <label>Carpeta de Google Drive<input type="url" data-link="drive" id="p-drive" inputmode="url" placeholder="https://drive.google.com/…"><span class="hint">Compártela con quien revise tu trabajo.</span></label>
+        <label>Perfil de GitHub<input type="url" data-link="github" id="p-git" inputmode="url" placeholder="https://github.com/usuario"></label>
+      </div>
+      <div class="row">
+        <label class="drop">Acta de nacimiento<span class="hint">PDF o imagen</span><input type="file" accept=".pdf,image/*"></label>
+        <label class="drop">INE<span class="hint">Frente y reverso</span><input type="file" accept=".pdf,image/*" multiple></label>
+      </div>
+      <div class="actions"><a class="btn" href="#panel" data-act="perfil">Guardar perfil</a><a class="btn ghost" href="#panel">Cancelar</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FORMACIÓN ACADÉMICA -->
+<section class="screen" id="academica">
+  <a class="back" href="#panel">← Volver al panel</a>
+  <div class="card">
+    <div class="card-head"><div class="tag">Módulo 3</div><h1>Formación académica</h1><p>Registra cada nivel con sus fechas y certificado.</p></div>
+    <div class="card-body">
+      <div class="block">
+        <header><h3>Preparatoria</h3><span class="badge">Certificado opcional</span></header>
+        <div class="row"><label>Inicio<input type="date"></label><label>Fin<input type="date"></label></div>
+        <label class="drop">Certificado<input type="file" accept=".pdf,image/*"></label>
+      </div>
+      <div class="block">
+        <header><h3>TSU</h3><span class="badge req">Certificado obligatorio</span></header>
+        <div class="row"><label>Inicio<input type="date"></label><label>Fin<input type="date"></label></div>
+        <label class="drop">Certificado<input type="file" accept=".pdf,image/*" required></label>
+      </div>
+      <div class="block">
+        <header><h3>Ingeniería</h3><span class="badge">Fechas y certificado</span></header>
+        <div class="row"><label>Inicio<input type="date"></label><label>Fin<input type="date"></label></div>
+        <label class="drop">Certificado<input type="file" accept=".pdf,image/*"></label>
+      </div>
+      <div class="actions"><a class="btn" href="#panel">Guardar formación</a><a class="btn ghost" href="#panel">Cancelar</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FORMACIÓN EXTRACURRICULAR -->
+<section class="screen" id="extra">
+  <a class="back" href="#panel">← Volver al panel</a>
+  <div class="card">
+    <div class="card-head"><div class="tag">Módulo 4</div><h1>Formación extracurricular</h1><p>Cursos, congresos, conferencias y certificados.</p></div>
+    <div class="card-body">
+      <div class="entry"><h3>Congreso de tecnología educativa</h3><span>Congreso · 12 al 14 de marzo de 2026</span></div>
+      <hr class="divider">
+      <div class="form">
+        <div class="row">
+          <label>Tipo<select><option>Curso</option><option>Congreso</option><option>Conferencia</option><option>Certificado</option><option>Otro</option></select></label>
+          <label>Nombre<input type="text"></label>
+        </div>
+        <div class="row"><label>Fecha de inicio<input type="date"></label><label>Fecha de fin<input type="date"></label></div>
+        <label>Descripción de lo que hiciste<textarea></textarea></label>
+        <label class="drop">Constancia o certificado<input type="file" accept=".pdf,image/*"></label>
+      </div>
+      <div class="actions"><a class="btn" href="#extra" data-act="entry">Agregar</a><a class="btn ghost" href="#panel">Volver</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. EXPERIENCIA LABORAL -->
+<section class="screen" id="laboral">
+  <a class="back" href="#panel">← Volver al panel</a>
+  <div class="card">
+    <div class="card-head"><div class="tag">Módulo 5</div><h1>Experiencia laboral</h1><p>Empresas donde has trabajado y lo que hiciste en ellas.</p></div>
+    <div class="card-body">
+      <div class="entry"><h3>Desarrollador junior · Empresa de ejemplo</h3><span>Enero 2025 – Presente</span></div>
+      <hr class="divider">
+      <div class="form">
+        <div class="row"><label>Empresa<input type="text"></label><label>Rol o puesto<input type="text"></label></div>
+        <div class="row"><label>Fecha de inicio<input type="date"></label><label>Fecha de fin<input type="date"><span class="hint">Déjala vacía si sigues ahí.</span></label></div>
+        <label>Descripción profesional<textarea placeholder="Funciones, logros y herramientas que usaste"></textarea></label>
+      </div>
+      <div class="actions"><a class="btn" href="#laboral" data-act="entry">Agregar</a><a class="btn ghost" href="#panel">Volver</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROYECTOS -->
+<section class="screen" id="proyectos">
+  <a class="back" href="#panel">← Volver al panel</a>
+  <div class="card">
+    <div class="card-head"><div class="tag">Módulo 6</div><h1>Proyectos</h1><p>Prácticas y asignaturas donde los realizaste.</p></div>
+    <div class="card-body">
+      <div class="entry"><h3>App móvil de registro de currículum</h3><span>Asignatura: Aplicaciones móviles</span></div>
+      <hr class="divider">
+      <div class="form">
+        <div class="row">
+          <label>Nombre del proyecto<input type="text"></label>
+          <label>Realizado en<select><option>Práctica</option><option>Asignatura</option></select></label>
+        </div>
+        <label>Nombre de la práctica o asignatura<input type="text"></label>
+        <label>Descripción<textarea></textarea></label>
+        <label class="drop">Evidencia<span class="hint">Capturas o PDF</span><input type="file" accept=".pdf,image/*" multiple></label>
+        <label class="drop">Video del proyecto<span class="hint">MP4, MOV o WebM · máximo 100 MB</span><input type="file" accept="video/*" data-video></label>
+        <video class="preview" controls></video>
+        <div class="row">
+          <label>Enlace de Drive<input type="url" data-link="drive" inputmode="url" placeholder="https://drive.google.com/…"></label>
+          <label>Repositorio de GitHub<input type="url" data-link="github" inputmode="url" placeholder="https://github.com/usuario/proyecto"></label>
+        </div>
+      </div>
+      <div class="actions"><a class="btn" href="#proyectos" data-act="entry">Agregar</a><a class="btn ghost" href="#panel">Volver</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. HABILIDADES -->
+<section class="screen" id="habilidades">
+  <a class="back" href="#panel">← Volver al panel</a>
+  <div class="card">
+    <div class="card-head"><div class="tag">Módulo 7</div><h1>Habilidades técnicas</h1><p>Conocimientos y herramientas que adquiriste en tu formación y experiencia.</p></div>
+    <div class="card-body">
+      <label>Nueva habilidad
+        <div class="add-row"><input type="text" placeholder="Ej. Diseño de interfaces"><a class="btn" href="#habilidades" data-act="chip">Agregar</a></div>
+      </label>
+      <ul class="chips">
+        <li>Diseño de interfaces</li><li>HTML y CSS</li><li>Trabajo en equipo</li><li>Bases de datos</li><li>Comunicación</li>
+      </ul>
+      <div class="actions"><a class="btn ghost" href="#panel">Volver</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. HABILIDADES BLANDAS -->
+<section class="screen" id="blandas">
+  <a class="back" href="#panel">← Volver al panel</a>
+  <div class="card">
+    <div class="card-head"><div class="tag">Módulo 8</div><h1>Habilidades blandas</h1><p>Cómo trabajas y te relacionas con los demás.</p></div>
+    <div class="card-body">
+      <div class="label">Selecciona las que te describen
+        <div class="picks">
+          <label class="pick"><input type="checkbox" checked><span>Comunicación</span></label>
+          <label class="pick"><input type="checkbox" checked><span>Trabajo en equipo</span></label>
+          <label class="pick"><input type="checkbox"><span>Liderazgo</span></label>
+          <label class="pick"><input type="checkbox" checked><span>Responsabilidad</span></label>
+          <label class="pick"><input type="checkbox"><span>Adaptabilidad</span></label>
+          <label class="pick"><input type="checkbox"><span>Resolución de problemas</span></label>
+          <label class="pick"><input type="checkbox"><span>Pensamiento crítico</span></label>
+          <label class="pick"><input type="checkbox"><span>Gestión del tiempo</span></label>
+          <label class="pick"><input type="checkbox"><span>Empatía</span></label>
+          <label class="pick"><input type="checkbox"><span>Creatividad</span></label>
+        </div>
+      </div>
+      <hr class="divider">
+      <label>¿Falta alguna? Agrégala
+        <div class="add-row"><input type="text" placeholder="Ej. Negociación"><a class="btn" href="#blandas" data-act="pick">Agregar</a></div>
+      </label>
+      <div class="actions"><a class="btn" href="#panel">Guardar habilidades</a><a class="btn ghost" href="#panel">Volver</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. IMPRIMIR -->
+<section class="screen" id="imprimir">
+  <a class="back" href="#panel">← Volver al panel</a>
+  <div class="card">
+    <div class="card-head"><div class="tag">Módulo 9</div><h1>Imprimir currículum</h1><p>Revisa la vista previa antes de imprimir o guardar en PDF.</p></div>
+    <div class="card-body">
+      <p class="lead no-print" data-nofoto>Tu currículum todavía no tiene foto. <a href="#perfil">Agregar mi foto</a></p>
+      <article class="cv">
+        <div class="cv-head"><div><h1 data-cv-name>Nombre Apellido</h1>
+        <p class="contact" data-cv-contact>844 444 4444 · correo@ejemplo.com</p></div><img class="avatar cv-photo" data-foto data-cv alt="Foto de perfil" hidden></div>
+        <h2>Formación académica</h2>
+        <ul><li>Ingeniería · 2024 – 2026</li><li>TSU · 2022 – 2024</li><li>Preparatoria · 2019 – 2022</li></ul>
+        <h2>Experiencia laboral</h2>
+        <p><strong>Desarrollador junior</strong>, Empresa de ejemplo (2025 – Presente)</p>
+        <p>Descripción de funciones y logros.</p>
+        <h2>Proyectos</h2>
+        <p><strong>App móvil de registro de currículum</strong>, Aplicaciones móviles.</p>
+        <h2>Formación extracurricular</h2>
+        <p>Congreso de tecnología educativa (2026).</p>
+        <h2>Habilidades técnicas</h2>
+        <p>Diseño de interfaces, HTML y CSS, bases de datos.</p>
+        <h2>Habilidades blandas</h2>
+        <p>Comunicación, trabajo en equipo, responsabilidad.</p>
+      </article>
+      <div class="actions"><button class="btn mint" type="button" onclick="window.print()">Imprimir currículum</button><a class="btn ghost" href="#panel">Volver</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  // Atajos para buscar elementos de la página: $ busca uno y $$ busca varios
+  const $ = (s, r = document) => r.querySelector(s),
+    $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // Lee los datos guardados del alumno en el navegador (localStorage)
+  const get = () => {
+    try {
+      return JSON.parse(localStorage.getItem('rdd_perfil')) || {};
+    } catch (e) {
+      return {};
+    }
+  };
+  // Guarda o actualiza datos del alumno sin borrar los demás
+  const put = o => {
+    try {
+      localStorage.setItem('rdd_perfil', JSON.stringify({ ...get(), ...o }));
+    } catch (e) {}
+  };
+  let tt;
+  // Muestra el aviso flotante (azul si todo salió bien, rojo si hay un error)
+  const toast = (m, bad) => {
+    const t = $('.toast');
+    t.textContent = m;
+    t.className = 'toast on' + (bad ? ' bad' : '');
+    clearTimeout(tt);
+    tt = setTimeout(() => (t.className = 'toast'), 3500);
+  };
+  // Marca un campo con error, le da el cursor y muestra el aviso en rojo
+  const bad = (el, m) => {
+    el.classList.add('invalid');
+    el.focus();
+    toast(m, 1);
+    return false;
+  };
+  // Validaciones: correo con formato válido y teléfono de 10 dígitos
+  const mail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
+    tel = v => /^\d{10}$/.test(v.replace(/[\s()-]/g, ''));
+  // Separa lo que escribió el alumno: si tiene @ es correo, si no es teléfono
+  const split = v => (mail(v) ? { correo: v } : { tel: v.replace(/\D/g, '') });
+  // Los enlaces solo pueden ser de Google Drive o de GitHub
+  const L = {
+    drive: /^https:\/\/(drive|docs)\.google\.com\/\S+$/i,
+    github: /^https:\/\/(www\.)?github\.com\/[\w.-]+(\/\S*)?$/i,
+  };
+  // Revisa todos los campos de enlace de un formulario
+  const links = s =>
+    $$('[data-link]', s).every(
+      i =>
+        !i.value.trim() ||
+        L[i.dataset.link].test(i.value.trim()) ||
+        bad(
+          i,
+          i.dataset.link == 'drive'
+            ? 'El enlace debe ser de Google Drive (drive.google.com).'
+            : 'El enlace debe ser de GitHub (github.com/usuario).',
+        ),
+    );
+  // Silueta que se muestra mientras el alumno no sube su foto
+  const PH =
+    'data:image/svg+xml,' +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#e3f4ef"/><circle cx="48" cy="38" r="17" fill="#1d5a9a"/><path d="M14 96c2-22 18-34 34-34s32 12 34 34z" fill="#1d5a9a"/></svg>',
+    );
+  // Pone la foto del alumno en el panel, el perfil y el currículum
+  const fotos = () => {
+    const d = get();
+    $$('[data-foto]').forEach(e => {
+      e.src = d.foto || PH;
+      e.hidden = e.hasAttribute('data-cv') && !d.foto;
+    });
+    $$('[data-nofoto]').forEach(e => (e.hidden = !!d.foto));
+  };
+  // Rellena saludo, perfil y currículum con los datos guardados
+  const fill = () => {
+    const d = get();
+    fotos();
+    $$('[data-who]').forEach(
+      e =>
+        (e.textContent = d.nombre
+          ? d.nombre.split(' ')[0]
+          : d.tel || d.correo || 'estudiante'),
+    );
+    $('#p-nombre').value = d.nombre || '';
+    $('#p-tel').value = d.tel || '';
+    $('#p-mail').value = d.correo || '';
+    $('#p-drive').value = d.drive || '';
+    $('#p-git').value = d.git || '';
+    $('[data-cv-name]').textContent = d.nombre || 'Nombre Apellido';
+    $('[data-cv-contact]').textContent =
+      [d.tel, d.correo, d.git, d.drive].filter(Boolean).join(' · ') ||
+      '844 444 4444 · correo@ejemplo.com';
+  };
+  // Acciones de los botones: cada una valida y devuelve 1 si se puede avanzar de pantalla
+  const A = {
+    // Crear cuenta: valida nombre, correo o teléfono y contraseñas
+    registro() {
+      const n = $('#r-nombre'),
+        c = $('#r-contacto'),
+        p = $('#r-pass'),
+        q = $('#r-pass2'),
+        v = c.value.trim();
+      if (n.value.trim().length < 3) return bad(n, 'Escribe tu nombre completo.');
+      if (!mail(v) && !tel(v))
+        return bad(c, 'Escribe un correo válido o un teléfono de 10 dígitos.');
+      if (p.value.length < 8)
+        return bad(p, 'La contraseña debe tener al menos 8 caracteres.');
+      if (p.value !== q.value) return bad(q, 'Las contraseñas no coinciden.');
+      put({ nombre: n.value.trim(), ...split(v) });
+      fill();
+      toast('Cuenta creada. ¡Bienvenido!');
+      return 1;
+    },
+    // Iniciar sesión: valida correo o teléfono y que haya contraseña
+    login() {
+      const c = $('#l-contacto'),
+        p = $('#l-pass'),
+        v = c.value.trim(),
+        d = get();
+      if (!mail(v) && !tel(v))
+        return bad(c, 'Escribe tu correo o tu teléfono de 10 dígitos.');
+      if (!p.value) return bad(p, 'Escribe tu contraseña.');
+      if (!d.correo && !d.tel) put(split(v));
+      fill();
+      return 1;
+    },
+    // Guardar perfil: valida teléfono, correo y enlaces; después guarda los datos
+    perfil() {
+      const t = $('#p-tel'),
+        m = $('#p-mail');
+      if (t.value && !tel(t.value)) return bad(t, 'El teléfono debe tener 10 dígitos.');
+      if (m.value && !mail(m.value.trim()))
+        return bad(m, 'Revisa el correo: falta el @ o el dominio.');
+      if (!links($('#perfil'))) return;
+      put({
+        nombre: $('#p-nombre').value.trim(),
+        tel: t.value.replace(/\D/g, ''),
+        correo: m.value.trim(),
+        drive: $('#p-drive').value.trim(),
+        git: $('#p-git').value.trim(),
+      });
+      fill();
+      toast('Datos actualizados.');
+      return 1;
+    },
+    // Agregar tarjeta (formación extracurricular, experiencia laboral o proyecto)
+    entry(b) {
+      const c = b.closest('.card-body'),
+        f = $('.form', c),
+        t = $$('input[type=text]', f);
+      if (!t[0].value.trim()) return bad(t[0], 'Completa el nombre antes de agregar.');
+      if (!links(f)) return;
+      const v = $$('input[type=text],select', f)
+          .map(x => x.value.trim())
+          .filter(Boolean),
+        d = $$('input[type=date]', f)
+          .map(x => x.value)
+          .filter(Boolean)
+          .join(' – '),
+        e = document.createElement('div');
+      e.className = 'entry';
+      e.innerHTML = '<h3></h3><span></span>';
+      $('h3', e).textContent = v.join(' · ');
+      $('span', e).textContent = d || 'Agregado ahora';
+      $('hr.divider', c).before(e);
+      $$('input[type=text],input[type=date],input[type=url],textarea', f).forEach(
+        x => (x.value = ''),
+      );
+      toast('Agregado a tu currículum.');
+    },
+    // Agregar una habilidad técnica
+    chip(b) {
+      const i = $('input', b.parentElement),
+        v = i.value.trim();
+      if (!v) return bad(i, 'Escribe una habilidad.');
+      const li = document.createElement('li');
+      li.textContent = v;
+      $('.chips').append(li);
+      i.value = '';
+      toast('Habilidad agregada.');
+    },
+    // Agregar una habilidad blanda
+    pick(b) {
+      const i = $('input', b.parentElement),
+        v = i.value.trim();
+      if (!v) return bad(i, 'Escribe una habilidad.');
+      const l = document.createElement('label');
+      l.className = 'pick';
+      l.innerHTML = '<input type="checkbox" checked><span></span>';
+      $('span', l).textContent = v;
+      $('.picks').append(l);
+      i.value = '';
+      toast('Habilidad agregada.');
+    },
+  };
+  // Un solo escuchador atiende todos los botones que tienen data-act
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (b && !A[b.dataset.act](b)) e.preventDefault();
+  });
+  document.addEventListener('input', e => e.target.classList.remove('invalid'));
+  // Reacciona al elegir foto o video, escribir un enlace o mostrar la contraseña
+  document.addEventListener('change', e => {
+    const i = e.target;
+    if (i.matches('[data-show]'))
+      $$('[autocomplete$=password]', i.closest('.form')).forEach(
+        x => (x.type = i.checked ? 'text' : 'password'),
+      );
+    if (
+      i.matches('[data-link]') &&
+      i.value.trim() &&
+      !L[i.dataset.link].test(i.value.trim())
+    )
+      bad(
+        i,
+        'Ese enlace no parece de ' +
+          (i.dataset.link == 'drive' ? 'Google Drive.' : 'GitHub.'),
+      );
+    if (i.matches('[data-photo]')) {
+      const f = i.files[0];
+      if (!f) return;
+      if (!f.type.startsWith('image/')) return bad(i, 'Elige una imagen (JPG o PNG).');
+      const im = new Image(),
+        u = URL.createObjectURL(f);
+      im.onload = () => {
+        const s = Math.min(im.width, im.height),
+          c = document.createElement('canvas');
+        c.width = c.height = 256;
+        c.getContext('2d').drawImage(
+          im,
+          (im.width - s) / 2,
+          (im.height - s) / 2,
+          s,
+          s,
+          0,
+          0,
+          256,
+          256,
+        );
+        URL.revokeObjectURL(u);
+        put({ foto: c.toDataURL('image/jpeg', 0.85) });
+        fotos();
+        toast('Foto actualizada.');
+      };
+      im.onerror = () => bad(i, 'No se pudo leer esa imagen. Prueba con otra.');
+      im.src = u;
+    }
+    if (i.matches('[data-video]')) {
+      const v = i.closest('label').nextElementSibling,
+        f = i.files[0];
+      if (v.src) URL.revokeObjectURL(v.src);
+      v.removeAttribute('src');
+      v.classList.remove('on');
+      if (!f) return;
+      if (f.size > 100 * 2 ** 20) {
+        i.value = '';
+        return bad(
+          i,
+          'El video pesa más de 100 MB. Comprímelo o súbelo a Drive y pega el enlace.',
+        );
+      }
+      v.src = URL.createObjectURL(f);
+      v.classList.add('on');
+      toast('Video cargado: ' + f.name);
+    }
+  });
+  // Al abrir la app: cargar datos, pasar del splash a Inicio de sesión y registrar el service worker
+  fill();
+  if (!location.hash || location.hash == '#inicio')
+    setTimeout(() => {
+      if (!location.hash || location.hash == '#inicio') location.replace('#cuenta');
+    }, 5200);
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
+    addEventListener('load', () =>
+      navigator.serviceWorker.register('sw.js').catch(() => {}),
+    );
+})();
+</script>
+</body>
+</html>
