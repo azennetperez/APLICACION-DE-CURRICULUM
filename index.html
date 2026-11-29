@@ -277,6 +277,7 @@
 </main>
 
 <div class="toast" role="status" aria-live="polite"></div>
+<script src="local-api.js"></script>
 <script>
 (() => {
   // Atajos para buscar elementos de la página: $ busca uno y $$ busca varios
@@ -309,7 +310,8 @@
   const subir = async (tipo, blob) =>
     (await api('/api/archivo?tipo=' + tipo, { method: 'POST', headers: { 'Content-Type': blob.type || 'application/octet-stream' }, body: blob })).nombre;
   const borrar = n => n && api('/api/archivo/' + n, { method: 'DELETE' }).catch(() => {});
-  const url = n => '/api/archivo/' + n;
+  const url = n => (window.RDCVV_URL ? window.RDCVV_URL(n) : '/api/archivo/' + n);
+
 
   // Muestra el aviso flotante (azul si todo salió bien, rojo si hay un error)
   let tt;
